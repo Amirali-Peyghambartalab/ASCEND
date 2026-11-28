@@ -228,6 +228,13 @@ async def main(Page: ft.Page):
     Page.bgcolor = "#05070b"
     Page.padding = 0
 
+    Page.fonts= {
+        "IRANSans" :"IRANSans.ttf",
+        "IRANSans" :"IRANSansLight.ttf",
+        "IRANSans" : "IRANSansBold.ttf",
+    }
+    Page.theme=ft.Theme(font_family="IRANSans")
+
     if TEST_ON_PC:
         Page.window.width = 390
         Page.window.height = 844
@@ -254,7 +261,7 @@ async def main(Page: ft.Page):
 
     bottom = ft.Column(left=0, right=0, bottom=50,
                        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                       controls=[ft.Text("در حال بارگذاری…", size=12, color="grey"), bar])
+                       controls=[ft.Text(" ... Loading", size=12, color="grey"), bar])
 
     layers = [ft.Container(
         left=0, top=0, right=0, bottom=0,
