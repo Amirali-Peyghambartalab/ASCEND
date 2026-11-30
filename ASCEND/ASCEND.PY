@@ -47,16 +47,22 @@ def build_home(page: ft.Page):
             ),
         )
 
-    def nav_item(symbol, label, route, active=False):
-        c = "white" if active else "grey"
-        return ft.Container(
-            on_click=lambda e, r=route: show(r),
-            content=ft.Column(
-                spacing=2, horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                controls=[ft.Text(symbol, size=20, color=c),
-                          ft.Text(label, size=11, color=c)],
-            ),
-        )
+    def nav_item(symbol,label,route,active=False):
+        c="white" if active else "grey"
+        if route== "profile":
+            icon = ft.Image(src="profile.png" , width=24,height=24,
+                            color=c,color_blend_mode=ft.BlendMode.SRC_IN)
+        else:
+            icon=ft.Text(symbol,size=20,color=c)
+            return ft.Container(
+                on_click=lambda e, r=route:show(r),
+                content=ft.Column(
+                    spacing=2, horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                    controls=[icon,ft.Text(label,size=11,color=c)],
+                ),
+            )
+
+
 
     # ═══ ۲) صفحه‌ها — هر کدام یک تابع که یک Column برمی‌گرداند ═══
 
